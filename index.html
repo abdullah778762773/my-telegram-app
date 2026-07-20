@@ -2,48 +2,171 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>واجهة التسجيل التجريبية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>BC.GAME Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      user-select: none;
+    }
     body {
-      background-color: #1a202c;
+      background-color: #1c1e22;
       color: #ffffff;
-      font-family: sans-serif;
       display: flex;
       flex-direction: column;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 15px;
+    }
+    .header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #2a2e35;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: #3bc117;
+      border-radius: 8px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      height: 100vh;
-      margin: 0;
+      font-weight: 900;
+      color: #1c1e22;
+      font-size: 18px;
     }
-    .card {
-      background-color: #2d3748;
-      padding: 20px;
-      border-radius: 12px;
-      text-align: center;
-      width: 80%;
-      max-width: 300px;
+    .logo-text {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
     }
-    .btn {
-      background-color: #38a169;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-      margin-top: 15px;
+    .logo-text span {
+      color: #3bc117;
+    }
+    .vip-badge {
+      background: rgba(255, 184, 0, 0.15);
+      border: 1px solid #ffb800;
+      color: #ffb800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .main-card {
       width: 100%;
+      max-width: 360px;
+      background: #24272c;
+      border-radius: 16px;
+      padding: 25px 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      border: 1px solid #2d323a;
+      text-align: center;
+    }
+    .user-avatar {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #3bc117, #1f6b0b);
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 0 15px rgba(59, 193, 23, 0.4);
+    }
+    .welcome-text {
+      font-size: 14px;
+      color: #98a0b0;
+      margin-bottom: 5px;
+    }
+    .username {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 15px;
+    }
+    .balance-box {
+      background: #1c1e22;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #2a2e35;
+    }
+    .balance-title {
+      font-size: 12px;
+      color: #98a0b0;
+    }
+    .balance-amount {
+      font-size: 18px;
+      font-weight: bold;
+      color: #3bc117;
+    }
+    .btn-main {
+      width: 100%;
+      background: #3bc117;
+      color: #1c1e22;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(59, 193, 23, 0.3);
+      transition: all 0.2s;
+    }
+    .btn-main:active {
+      transform: scale(0.98);
+      background: #32a613;
+    }
+    .footer-note {
+      font-size: 11px;
+      color: #5f6775;
+      text-align: center;
     }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <h2>إنشاء حساب تجريبي</h2>
-    <p id="user-info">جاري تحميل البيانات...</p>
-    <button class="btn" onclick="registerUser()">تسجيل الدخول / إنشاء حساب</button>
+  <div class="header">
+    <div class="logo-container">
+      <div class="logo-icon">BC</div>
+      <div class="logo-text">BC.<span>GAME</span></div>
+    </div>
+    <div class="vip-badge">VIP CLUB</div>
+  </div>
+
+  <div class="main-card">
+    <div class="user-avatar">🎰</div>
+    <div class="welcome-text">مرحباً بك في المنصة</div>
+    <div class="username" id="username-display">جاري التحميل...</div>
+
+    <div class="balance-box">
+      <span class="balance-title">الرصيد التجريبي:</span>
+      <span class="balance-amount">$1,000.00 USDT</span>
+    </div>
+
+    <button class="btn-main" onclick="handleAction()">بدء اللعب / تسجيل الدخول</button>
+  </div>
+
+  <div class="footer-note">
+    BC.GAME Official Mini App • Secure Telegram Integration
   </div>
 
   <script>
@@ -51,20 +174,17 @@
     tg.expand();
 
     const user = tg.initDataUnsafe?.user;
-    const userInfoElement = document.getElementById('user-info');
+    const nameElem = document.getElementById('username-display');
 
     if (user) {
-      userInfoElement.innerText = `مرحباً بك ${user.first_name} 👋\n(المعرف: ${user.id})`;
+      nameElem.innerText = user.first_name + (user.last_name ? ' ' + user.last_name : '');
     } else {
-      userInfoElement.innerText = "يرجى فتح الصفحة من داخل تليجرام";
+      nameElem.innerText = "ضيف BC.Game";
     }
 
-    function registerUser() {
-      if (user) {
-        alert(`تم تسجيل الحساب بنجاح للمستخدم: ${user.first_name}`);
-      } else {
-        alert("يرجى تجربة التفاعل من داخل تطبيق تليجرام.");
-      }
+    function handleAction() {
+      tg.HapticFeedback.impactOccurred('medium');
+      alert(`أهلاً بك ${user ? user.first_name : 'يا بطل'}! تم إعداد الحساب بنجاح.`);
     }
   </script>
 </body>
